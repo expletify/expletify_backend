@@ -1,0 +1,31 @@
+DELIMITER $$
+
+CREATE TRIGGER after_ticket_insert
+AFTER INSERT ON tickets
+FOR EACH ROW
+BEGIN
+    INSERT INTO ticketlogs (
+        id, 
+        isPublic, 
+        createdById, 
+        updatedById, 
+        ticketId, 
+        status, 
+        comment, 
+        createdAt, 
+        updatedOn
+    )
+    VALUES (
+        UUID(), 
+        NEW.isPublic, 
+        NEW.createdById, 
+        NEW.updatedById, 
+        NEW.id,            
+        'In Progress',      
+        NEW.comment, 
+        NOW(), 
+        NOW()
+    );
+END$$
+
+DELIMITER ;

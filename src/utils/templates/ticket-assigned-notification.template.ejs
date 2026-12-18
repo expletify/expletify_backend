@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>Ticket Assigned Notification</title>
+    <style media="all" type="text/css">
+      <%=css %>
+      /* specific styles */
+    </style>
+  </head>
+
+  <body>
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="body">
+      <tr>
+        <td>&nbsp;</td>
+        <td class="container">
+          <div class="content">
+            <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="main">
+              <tr>
+                <td class="wrapper">
+                  <h3>You have been assigned a new ticket!</h3>
+
+                  <p>Hello <%= firstName ? firstName : email %>,</p>
+                  <p>You have been assigned a new ticket. Below are the details:</p>
+
+                  <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="ticket-details">
+                    <tr>
+                      <td><strong>Ticket ID:</strong></td>
+                      <td><%= ticketId %></td>
+                    </tr>
+                  </table>
+
+                  <p>If you have any questions or need further assistance, feel free to contact us.</p>
+
+                  <p>Best regards,</p>
+                  <p>Support Team</p>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </td>
+        <td>&nbsp;</td>
+      </tr>
+    </table>
+  </body>
+</html>

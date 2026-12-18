@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <title>test-invite</title>
+  <style media="all" type="text/css">
+    <%=css %>
+    /* specific styles  */
+  </style>
+</head>
+
+<body>
+  <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="body">
+    <tr>
+      <td>&nbsp;</td>
+      <td class="container">
+        <div class="content">
+          <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="main">
+            <tr>
+              <td class="wrapper">
+                <h3>Your invitation for Test.</h3>
+
+                <p>Hello <%= firstName ? firstName : email %>,</p>
+                <p>To join the test, please click the link below:</p>
+                <p>
+                  <a href="<%= inviteLink %>" class="btn">Start Test</a>
+                </p>
+                <p>If you encounter issues with the link, please copy and paste the following URL into your browser:
+                </p>
+                <p>
+                  <%= inviteLink %>
+                </p>
+                <p>If you have any questions or need further assistance, please don't hesitate to contact us.</p>
+
+                <p>Best regards,</p>
+                <p>Test-Engine Team</p>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </td>
+      <td>&nbsp;</td>
+    </tr>
+  </table>
+</body>
+
+</html>

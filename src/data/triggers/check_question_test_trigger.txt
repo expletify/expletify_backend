@@ -1,0 +1,21 @@
+ DELIMITER $$
+
+      CREATE TRIGGER check_question_test_trigger
+      BEFORE INSERT ON TestQuestionAnswers
+      FOR EACH ROW
+      BEGIN
+          DECLARE testQuestionExists INT;
+
+          -- Check if the question is part of the test in TestQuestions
+          SELECT COUNT(*)
+          INTO testQuestionExists
+          FROM TestQuestions
+          WHERE testId = NEW.testId AND questionId = NEW.questionId;
+
+          IF testQuestionExists = 0 THEN
+              SIGNAL SQLSTATE '45000'
+              SET MESSAGE_TEXT = 'Cannot add an answer to a question that is not part of the specified test';
+          END IF;
+      END$$
+
+      DELIMITER ;
