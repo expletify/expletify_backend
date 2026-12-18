@@ -1,4 +1,4 @@
-# Digital Clerk BACKEND
+# EXPLETIFY BACKEND
 
 This README file provides step-by-step instructions on setting up and running a Node.js Express project.
 
