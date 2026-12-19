@@ -1,0 +1,18 @@
+name: expletify-backend-prod
+services:
+  app:
+    build: .
+    image: expletify-backend:prod
+    container_name: expletify_backend_prod
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:4000:4000"
+    networks:
+      - default
+      - dbnet
+
+networks:
+  dbnet:
+    external: true

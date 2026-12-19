@@ -1,0 +1,14 @@
+node_modules
+dist
+.git
+.gitignore
+.env
+.env.*
+.env copy
+.vscode
+.cache
+.vercel
+scratch
+npm-debug.log*
+yarn-error.log*
+README.md
